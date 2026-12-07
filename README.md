@@ -35,7 +35,7 @@ Boutique d'électroménager pour le Sénégal, avec paiement à la livraison, et
 ## Mise en ligne sur Vercel (environ 15 minutes, gratuit)
 
 1. **Créer le projet** : sur [vercel.com](https://vercel.com), cliquez *Add New › Project* et importez ce dépôt GitHub.
-2. **Ajouter la base de données** : dans le projet, ouvrez *Storage › Create Database › Neon (Postgres)*. La variable `DATABASE_URL` est ajoutée automatiquement.
+2. **Ajouter la base de données, avant le premier déploiement** : dans le projet, ouvrez *Storage › Create Database › Neon (Postgres)* et reliez-la au projet en cochant Production et Preview. La variable `DATABASE_URL` (ou `POSTGRES_URL`, les deux sont acceptées) est ajoutée automatiquement. Sans base, le déploiement s'arrête avec le message « Aucune base de données configurée ».
 3. **Ajouter le stockage des photos** : dans *Storage › Create › Blob*. La variable `BLOB_READ_WRITE_TOKEN` est ajoutée automatiquement.
 4. **Ajouter les variables** dans *Settings › Environment Variables* :
    - `ADMIN_PASSWORD` : votre mot de passe admin, long et unique.

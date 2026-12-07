@@ -6,6 +6,7 @@
 import { config } from "dotenv";
 import { drizzle } from "drizzle-orm/postgres-js";
 import postgres from "postgres";
+import { databaseUrl, MISSING_DATABASE_MESSAGE } from "../src/db/url";
 import { products } from "../src/db/schema";
 
 config({ path: ".env.local" });
@@ -75,8 +76,11 @@ const SEED = [
 ];
 
 async function main() {
-  const url = process.env.DATABASE_URL;
-  if (!url) throw new Error("DATABASE_URL manquant");
+  const url = databaseUrl();
+  if (!url) {
+    console.error(`\n${MISSING_DATABASE_MESSAGE}\n`);
+    process.exit(1);
+  }
   const client = postgres(url, { max: 1 });
   const db = drizzle(client);
   const existing = await db.select({ id: products.id }).from(products).limit(1);
