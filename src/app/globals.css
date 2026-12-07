@@ -1,0 +1,63 @@
+@import "tailwindcss";
+
+@theme {
+  --color-brand: #1f5f3f;
+  --color-brand-dark: #174a31;
+  --color-brand-soft: #eaf4ee;
+  --color-surface: #f2f6f3;
+  --color-page: #f7faf8;
+  --color-ink: #1c2420;
+  --color-muted: #5f6368;
+  --color-line: #e3ede7;
+  --color-field: #d6ded9;
+  --color-danger: #9b2c1f;
+  --color-danger-soft: #fbebeb;
+  --color-info: #1d4e89;
+  --color-info-soft: #e7f0fb;
+
+  --font-sans: var(--font-inter), system-ui, sans-serif;
+  --font-display: var(--font-grotesk), var(--font-inter), system-ui, sans-serif;
+}
+
+@layer base {
+  body {
+    @apply bg-white text-ink font-sans antialiased;
+  }
+  /* Champs à 16 px minimum : évite le zoom automatique sur iPhone. */
+  input,
+  select,
+  textarea {
+    font-size: 16px;
+  }
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-brand;
+  }
+}
+
+@utility btn {
+  @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-xl px-4 font-bold transition-colors disabled:cursor-not-allowed disabled:opacity-60;
+}
+@utility btn-primary {
+  @apply btn bg-brand text-white hover:bg-brand-dark;
+}
+@utility btn-outline {
+  @apply btn border-2 border-brand text-brand hover:bg-brand-soft;
+}
+@utility btn-ghost {
+  @apply btn border border-field bg-white text-ink hover:bg-surface;
+}
+@utility btn-danger {
+  @apply btn border border-[#f0c9c4] bg-white text-danger hover:bg-danger-soft;
+}
+@utility field {
+  @apply min-h-12 w-full rounded-xl border border-field bg-white px-3.5 text-ink placeholder:text-muted/70 focus:border-brand focus:outline-none;
+}
+@utility label {
+  @apply text-sm font-semibold;
+}
+@utility card {
+  @apply rounded-xl border border-line bg-white;
+}
+@utility error-text {
+  @apply text-sm text-danger;
+}
