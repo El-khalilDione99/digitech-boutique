@@ -2,6 +2,7 @@ import "server-only";
 import { drizzle, type PostgresJsDatabase } from "drizzle-orm/postgres-js";
 import postgres from "postgres";
 import * as schema from "./schema";
+import { databaseUrl, MISSING_DATABASE_MESSAGE } from "./url";
 
 type Db = PostgresJsDatabase<typeof schema>;
 
@@ -9,12 +10,8 @@ type Db = PostgresJsDatabase<typeof schema>;
 const globalForDb = globalThis as unknown as { __db?: Db };
 
 function createDb(): Db {
-  const url = process.env.DATABASE_URL;
-  if (!url) {
-    throw new Error(
-      "DATABASE_URL manquant : ajoutez l'adresse de votre base PostgreSQL dans .env.local (voir .env.example).",
-    );
-  }
+  const url = databaseUrl();
+  if (!url) throw new Error(MISSING_DATABASE_MESSAGE);
   // `prepare: false` est requis par les poolers en mode transaction (Supabase, Neon pooler).
   const client = postgres(url, { max: 5, prepare: false });
   return drizzle(client, { schema });
